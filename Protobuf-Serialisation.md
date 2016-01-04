@@ -59,7 +59,8 @@ bool writeDelimitedTo (const google::protobuf::MessageLite& message,
 
   return true;
 }
-
+```
+```cpp
 bool readDelimitedFrom (google::protobuf::io::ZeroCopyInputStream* rawInput,
                         google::protobuf::MessageLite* message)
 {
