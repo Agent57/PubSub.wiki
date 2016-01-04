@@ -1,4 +1,38 @@
 ```cpp
+int main() {
+  GOOGLE_PROTOBUF_VERIFY_VERSION;
+  {
+    std::vector<Chunk> chunks = createChunks(NUM_CHUNKS, CHUNK_SIZE);
+
+    std::ofstream output("D:\\temp.bin", std::ios::binary);
+    OstreamOutputStream raw_output(&output);
+
+    for (Chunk& chunk : chunks) {
+      if (!writeDelimitedTo(chunk, &raw_output)){
+        std::cout << "Unable to write chunk\n";
+        return 1;
+      }
+    }
+  }
+  {
+    std::ifstream input("D:\\temp.bin", std::ios::binary);
+    IstreamInputStream raw_input(&input);
+    std::vector<Chunk> chunks(NUM_CHUNKS);
+
+    for (auto& chunk : chunks) {
+      if (!readDelimitedFrom(&raw_input, &chunk)) {
+        std::cout << "Unable to read chunk\n";
+        return 1;
+      }
+    }
+
+    std::cout << "Num values in first chunk " << chunks[0].values_size() << "\n";
+  }
+
+  google::protobuf::ShutdownProtobufLibrary();
+}
+```
+```cpp
 bool writeDelimitedTo (const google::protobuf::MessageLite& message,
                        google::protobuf::io::ZeroCopyOutputStream* rawOutput)
 {
